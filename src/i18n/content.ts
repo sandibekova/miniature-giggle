@@ -161,14 +161,14 @@ export const content: Record<Lang, Content> = {
           detail:
             'Қытай тілінен халықаралық олимпиадада III дәрежелі дипломмен марапатталдым (2021–2022 оқу жылы, Уфа).',
           icon: 'languages',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
         {
           title: '10 жыл би өнері — халықаралық фестиваль дипломы',
           detail:
             'Он жыл бойы би өнерімен шұғылданамын. Qazaq Star Dance Music Festival халықаралық байқауының жүлдегері (Тараз, 2021).',
           icon: 'music',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
       ],
     },
@@ -328,14 +328,14 @@ export const content: Record<Lang, Content> = {
           detail:
             'Диплом III степени на Международной олимпиаде по китайскому языку (2021–2022 уч. год, Уфа).',
           icon: 'languages',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
         {
           title: '10 лет танцев — диплом международного фестиваля',
           detail:
             'Занимаюсь танцами 10 лет. Лауреат Международного конкурса Qazaq Star Dance Music Festival (Тараз, 2021), направление Hip-hop.',
           icon: 'music',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
       ],
     },
@@ -495,14 +495,14 @@ export const content: Record<Lang, Content> = {
           detail:
             'Awarded a 3rd-degree diploma at the International Olympiad in Chinese language (2021–2022, Ufa).',
           icon: 'languages',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
         {
           title: '10 years of dancing — international festival diploma',
           detail:
             'Dancing for 10 years. Laureate of the Qazaq Star Dance Music Festival (Taraz, 2021), Hip-hop category.',
           icon: 'music',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
       ],
     },
@@ -662,14 +662,14 @@ export const content: Record<Lang, Content> = {
           detail:
             'Uluslararası Çince Dil Olimpiyatında 3. derece diploma aldım (2021–2022 öğretim yılı, Ufa).',
           icon: 'languages',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
         {
           title: '10 yıllık dans — uluslararası festival diploması',
           detail:
             '10 yıldır dans ediyorum. Qazaq Star Dance Music Festival uluslararası yarışmasının ödüllüsüyüm (Taraz, 2021), Hip-hop dalı.',
           icon: 'music',
-          cert: '/Диплом.pdf',
+          cert: '/diplom.pdf',
         },
       ],
     },
