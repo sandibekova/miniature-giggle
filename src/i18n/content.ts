@@ -20,6 +20,7 @@ export interface Content {
     home: string;
     education: string;
     achievements: string;
+    journey: string;
     noilence: string;
     skills: string;
     contact: string;
@@ -68,6 +69,25 @@ export interface Content {
     privacy: string;
     footer: string;
   };
+  journey: {
+    title: string;
+    subtitle: string;
+    subjectsTitle: string;
+    subjects: { name: string; desc: string }[];
+    plansTitle: string;
+    plans: string[];
+    hobbiesTitle: string;
+    hobbies: string[];
+  };
+  ui: {
+    skip: string;
+    mainNav: string;
+    mobileNav: string;
+    langSwitcher: string;
+    toggleNav: string;
+    metaTitle: string;
+    metaDesc: string;
+  };
 }
 
 export const content: Record<Lang, Content> = {
@@ -76,6 +96,7 @@ export const content: Record<Lang, Content> = {
       home: 'Басты',
       education: 'Білім',
       achievements: 'Жетістіктер',
+      journey: "Жоспарлар",
       noilence: 'Noilence',
       skills: 'Дағдылар',
       contact: 'Байланыс',
@@ -211,6 +232,31 @@ export const content: Record<Lang, Content> = {
         'Бұл сайт деректер жинамайды: сервер де, авторизация да жоқ, cookie қолданылмайды және жеке ақпарат сақталмайды.',
       footer: '© 2026 Саида Сандибекова. Барлық құқықтар қорғалған.',
     },
+    journey: {
+      title: "Оқу және болашақ",
+      subtitle: "Меңгерген пәндерім, жоспарларым және хоббиім",
+      subjectsTitle: "Меңгерген пәндер (КБТУ)",
+      subjects: [
+        { name: "Programming Principles I–II", desc: "Алгоритмдік ойлау, C++ және Python тілдерінде бағдарламалау негіздері." },
+        { name: "Calculus I", desc: "Шектер, туындылар және интегралдар — инженерлік есептердің математикалық негізі." },
+        { name: "Discrete Mathematics", desc: "Логика, жиындар, графтар және комбинаторика." },
+        { name: "Linear Algebra", desc: "Матрицалар, векторлық кеңістіктер және сызықтық түрлендірулер." },
+        { name: "Software Engineering", desc: "Талаптар, UML, тестілеу және жобаны іске қосу (қазір оқып жатырмын)." },
+      ],
+      plansTitle: "Болашақ жоспарлар",
+      plans: ["Жоба менеджменті саласында тереңірек дамып, технологиялық командаларды басқару.", "Деректер аналитикасын меңгеріп, шешімдерді деректерге сүйеніп қабылдау.", "Noilence жобасын пилоттық тестілеуге дейін жеткізу."],
+      hobbiesTitle: "Хоббиім",
+      hobbies: ["Би — 10 жыл (хип-хоп)", "Шет тілдерін үйрену: қытай, түрік", "Ағылшын тілін үйрету және тәлімгерлік"],
+    },
+    ui: {
+      skip: "Мазмұнға өту",
+      mainNav: "Негізгі навигация",
+      mobileNav: "Мобильді навигация",
+      langSwitcher: "Тілді ауыстыру",
+      toggleNav: "Мәзірді ашу/жабу",
+      metaTitle: "Саида Сандибекова — Портфолио",
+      metaDesc: "Саида Сандибекова — КБТУ «Компьютерлік инженерия және жүйелер» студенті. Жетістіктер, Noilence жобасы, дағдылар және байланыс.",
+    },
   },
 
   ru: {
@@ -218,6 +264,7 @@ export const content: Record<Lang, Content> = {
       home: 'Главная',
       education: 'Образование',
       achievements: 'Достижения',
+      journey: "Планы",
       noilence: 'Noilence',
       skills: 'Навыки',
       contact: 'Контакты',
@@ -352,6 +399,31 @@ export const content: Record<Lang, Content> = {
         'Сайт не собирает личные данные: нет сервера, авторизации, cookies и хранения информации.',
       footer: '© 2026 Саида Сандибекова. Все права защищены.',
     },
+    journey: {
+      title: "Учёба и будущее",
+      subtitle: "Пройденные предметы, планы и увлечения",
+      subjectsTitle: "Пройденные предметы (КБТУ)",
+      subjects: [
+        { name: "Programming Principles I–II", desc: "Алгоритмическое мышление и основы программирования на C++ и Python." },
+        { name: "Calculus I", desc: "Пределы, производные и интегралы — математическая база инженерных задач." },
+        { name: "Discrete Mathematics", desc: "Логика, множества, графы и комбинаторика." },
+        { name: "Linear Algebra", desc: "Матрицы, векторные пространства и линейные преобразования." },
+        { name: "Software Engineering", desc: "Требования, UML, тестирование и запуск проекта (изучаю сейчас)." },
+      ],
+      plansTitle: "Планы на будущее",
+      plans: ["Развиваться в управлении проектами и руководить технологическими командами.", "Освоить анализ данных и принимать решения на основе данных.", "Довести проект Noilence до пилотного тестирования."],
+      hobbiesTitle: "Увлечения",
+      hobbies: ["Танцы — 10 лет (хип-хоп)", "Изучение языков: китайский, турецкий", "Преподавание английского и наставничество"],
+    },
+    ui: {
+      skip: "Перейти к содержимому",
+      mainNav: "Основная навигация",
+      mobileNav: "Мобильная навигация",
+      langSwitcher: "Выбор языка",
+      toggleNav: "Открыть/закрыть меню",
+      metaTitle: "Саида Сандибекова — Портфолио",
+      metaDesc: "Саида Сандибекова — студентка КБТУ, «Компьютерная инженерия и системы». Достижения, проект Noilence, навыки и контакты.",
+    },
   },
 
   en: {
@@ -359,6 +431,7 @@ export const content: Record<Lang, Content> = {
       home: 'Home',
       education: 'Education',
       achievements: 'Achievements',
+      journey: "Plans",
       noilence: 'Noilence',
       skills: 'Skills',
       contact: 'Contact',
@@ -493,6 +566,31 @@ export const content: Record<Lang, Content> = {
         'No personal data is collected: this site runs without a server or sign-in, uses no cookies and stores no personal information.',
       footer: '© 2026 Saida Sandibekova. All rights reserved.',
     },
+    journey: {
+      title: "Studies & Future",
+      subtitle: "Completed subjects, plans and hobbies",
+      subjectsTitle: "Completed subjects (KBTU)",
+      subjects: [
+        { name: "Programming Principles I–II", desc: "Algorithmic thinking and programming fundamentals in C++ and Python." },
+        { name: "Calculus I", desc: "Limits, derivatives and integrals — the maths behind engineering problems." },
+        { name: "Discrete Mathematics", desc: "Logic, sets, graphs and combinatorics." },
+        { name: "Linear Algebra", desc: "Matrices, vector spaces and linear transformations." },
+        { name: "Software Engineering", desc: "Requirements, UML, testing and launching a project (in progress)." },
+      ],
+      plansTitle: "Future plans",
+      plans: ["Grow in project management and lead technology teams.", "Master data analytics to make data-driven decisions.", "Take the Noilence project to pilot testing."],
+      hobbiesTitle: "Hobbies",
+      hobbies: ["Dancing — 10 years (hip-hop)", "Learning languages: Chinese, Turkish", "Teaching English and mentoring"],
+    },
+    ui: {
+      skip: "Skip to content",
+      mainNav: "Main navigation",
+      mobileNav: "Mobile navigation",
+      langSwitcher: "Language switcher",
+      toggleNav: "Toggle navigation",
+      metaTitle: "Saida Sandibekova — Portfolio",
+      metaDesc: "Saida Sandibekova — Computer Engineering and Systems student at KBTU. Achievements, Noilence AquaBot project, skills and contacts.",
+    },
   },
 
   tr: {
@@ -500,6 +598,7 @@ export const content: Record<Lang, Content> = {
       home: 'Ana Sayfa',
       education: 'Eğitim',
       achievements: 'Başarılar',
+      journey: "Planlar",
       noilence: 'Noilence',
       skills: 'Yetenekler',
       contact: 'İletişim',
@@ -633,6 +732,31 @@ export const content: Record<Lang, Content> = {
       privacy:
         'Kişisel veri toplanmaz: site sunucu ve giriş sistemi olmadan çalışır, çerez kullanmaz, bilgi saklamaz.',
       footer: '© 2026 Saida Sandibekova. Tüm hakları saklıdır.',
+    },
+    journey: {
+      title: "Eğitim ve Gelecek",
+      subtitle: "Tamamladığım dersler, planlarım ve hobilerim",
+      subjectsTitle: "Tamamlanan dersler (KBTU)",
+      subjects: [
+        { name: "Programming Principles I–II", desc: "Algoritmik düşünme ve C++ ile Python’da programlamanın temelleri." },
+        { name: "Calculus I", desc: "Limitler, türevler ve integraller — mühendislik problemlerinin matematiği." },
+        { name: "Discrete Mathematics", desc: "Mantık, kümeler, graflar ve kombinatorik." },
+        { name: "Linear Algebra", desc: "Matrisler, vektör uzayları ve doğrusal dönüşümler." },
+        { name: "Software Engineering", desc: "Gereksinimler, UML, test ve proje yayını (devam ediyor)." },
+      ],
+      plansTitle: "Gelecek planları",
+      plans: ["Proje yönetiminde gelişmek ve teknoloji ekiplerini yönetmek.", "Veri analitiğinde uzmanlaşıp veriye dayalı kararlar almak.", "Noilence projesini pilot teste taşımak."],
+      hobbiesTitle: "Hobiler",
+      hobbies: ["Dans — 10 yıl (hip-hop)", "Dil öğrenmek: Çince, Türkçe", "İngilizce öğretmek ve mentorluk"],
+    },
+    ui: {
+      skip: "İçeriğe geç",
+      mainNav: "Ana menü",
+      mobileNav: "Mobil menü",
+      langSwitcher: "Dil seçimi",
+      toggleNav: "Menüyü aç/kapat",
+      metaTitle: "Saida Sandibekova — Portfolyo",
+      metaDesc: "Saida Sandibekova — KBTU Bilgisayar Mühendisliği ve Sistemleri öğrencisi. Başarılar, Noilence projesi, beceriler ve iletişim.",
     },
   },
 };

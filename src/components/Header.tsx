@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { LANGS, type Lang } from '@/i18n/content';
 
-const SECTIONS = ['home', 'education', 'achievements', 'noilence', 'skills', 'contact'] as const;
+const SECTIONS = ['home', 'education', 'journey', 'achievements', 'noilence', 'skills', 'contact'] as const;
 
 export default function Header() {
   const { lang, setLang, t } = useLanguage();
@@ -70,7 +70,7 @@ export default function Header() {
         </a>
 
         {/* Desktop nav — compresses gracefully */}
-        <nav className="hidden min-w-0 flex-1 justify-center lg:flex" aria-label="Main navigation">
+        <nav className="hidden min-w-0 flex-1 justify-center lg:flex" aria-label={t.ui.mainNav}>
           <ul className="flex items-center gap-0.5">
             {navItems.map((item) => (
               <li key={item.id}>
@@ -99,7 +99,7 @@ export default function Header() {
         <div className="flex shrink-0 items-center gap-2">
           <div
             role="group"
-            aria-label="Language switcher"
+            aria-label={t.ui.langSwitcher}
             className="flex items-center gap-px rounded-full border border-violet-400/20 bg-violet-950/60 p-0.5 backdrop-blur-md"
           >
             {LANGS.map((l) => (
@@ -123,7 +123,7 @@ export default function Header() {
             type="button"
             className="grid h-9 w-9 place-items-center rounded-full border border-violet-400/20 bg-violet-950/60 text-violet-200 backdrop-blur-md transition-colors hover:text-white lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400/70"
             aria-expanded={open}
-            aria-label="Toggle navigation"
+            aria-label={t.ui.toggleNav}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={17} /> : <Menu size={17} />}
@@ -137,7 +137,7 @@ export default function Header() {
           open ? 'max-h-96' : 'max-h-0'
         }`}
       >
-        <nav aria-label="Mobile navigation">
+        <nav aria-label={t.ui.mobileNav}>
           <ul className="space-y-0.5 px-4 py-3">
             {navItems.map((item) => (
               <li key={item.id}>

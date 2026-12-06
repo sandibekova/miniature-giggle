@@ -36,6 +36,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = content[lang].ui.metaTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', content[lang].ui.metaDesc);
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
