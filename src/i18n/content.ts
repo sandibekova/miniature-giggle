@@ -87,6 +87,7 @@ export interface Content {
     toggleNav: string;
     metaTitle: string;
     metaDesc: string;
+    aquabotAlt: string;
   };
 }
 
@@ -256,6 +257,7 @@ export const content: Record<Lang, Content> = {
       toggleNav: "Мәзірді ашу/жабу",
       metaTitle: "Саида Сандибекова — Портфолио",
       metaDesc: "Саида Сандибекова — КБТУ «Компьютерлік инженерия және жүйелер» студенті. Жетістіктер, Noilence жобасы, дағдылар және байланыс.",
+      aquabotAlt: "AquaBot — Noilence жобасының су сапасын бақылайтын роботы",
     },
   },
 
@@ -423,6 +425,7 @@ export const content: Record<Lang, Content> = {
       toggleNav: "Открыть/закрыть меню",
       metaTitle: "Саида Сандибекова — Портфолио",
       metaDesc: "Саида Сандибекова — студентка КБТУ, «Компьютерная инженерия и системы». Достижения, проект Noilence, навыки и контакты.",
+      aquabotAlt: "AquaBot — робот проекта Noilence для мониторинга качества воды",
     },
   },
 
@@ -590,6 +593,7 @@ export const content: Record<Lang, Content> = {
       toggleNav: "Toggle navigation",
       metaTitle: "Saida Sandibekova — Portfolio",
       metaDesc: "Saida Sandibekova — Computer Engineering and Systems student at KBTU. Achievements, Noilence AquaBot project, skills and contacts.",
+      aquabotAlt: "AquaBot — Noilence water quality monitoring robot",
     },
   },
 
@@ -757,6 +761,7 @@ export const content: Record<Lang, Content> = {
       toggleNav: "Menüyü aç/kapat",
       metaTitle: "Saida Sandibekova — Portfolyo",
       metaDesc: "Saida Sandibekova — KBTU Bilgisayar Mühendisliği ve Sistemleri öğrencisi. Başarılar, Noilence projesi, beceriler ve iletişim.",
+      aquabotAlt: "AquaBot — Noilence su kalitesi izleme robotu",
     },
   },
 };

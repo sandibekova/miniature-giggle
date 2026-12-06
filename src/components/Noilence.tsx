@@ -3,6 +3,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import SectionHeading from './SectionHeading';
 
 function AquaBotVisual() {
+  const { t } = useLanguage();
   return (
     <div className="relative mx-auto w-72 py-10 sm:w-96">
       {/* Deep ambient glow pool behind the robot */}
@@ -50,7 +51,7 @@ function AquaBotVisual() {
       <div className="aquabot-rotate relative mx-auto flex items-center justify-center">
         <img
           src="/image.png"
-          alt="AquaBot — Noilence water quality monitoring robot"
+          alt={t.ui.aquabotAlt}
           className="aquabot-glow relative z-10 h-auto w-full object-contain"
           style={{ maxHeight: '300px' }}
           draggable={false}
