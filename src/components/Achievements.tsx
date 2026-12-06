@@ -203,7 +203,7 @@ export default function Achievements() {
 
         {/* Mobile: simple column */}
         <div className="reveal grid gap-5 sm:hidden">
-          {t.achievements.cards.map((card, i) => (
+          {t.achievements.cards.map((card) => (
             <article
               key={card.title}
               role="button"
