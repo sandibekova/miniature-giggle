@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: #07040f;
+  color: #ece7f7;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.4);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0b0716; }
+::-webkit-scrollbar-thumb {
+  background: #3b2a63;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: #57409a; }
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 32px rgba(192, 132, 252, 0.45);
+  }
+  .glass-panel {
+    background: rgba(16, 9, 36, 0.58);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 132, 252, 0.13);
+  }
+  /* Tailwind doesn't have bg-violet-500/8 so define manually */
+  .bg-violet-500\/8 { background-color: rgba(139, 92, 246, 0.08); }
+  .bg-violet-500\/12 { background-color: rgba(139, 92, 246, 0.12); }
+}
+
+/* ===================== AURORA ===================== */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.aurora-1 {
+  width: 44rem; height: 44rem;
+  left: -14rem; top: -16rem;
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.65), transparent 68%);
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+}
+.aurora-2 {
+  width: 40rem; height: 40rem;
+  right: -16rem; top: 20%;
+  background: radial-gradient(circle, rgba(192, 38, 211, 0.4), transparent 70%);
+  animation: aurora-drift 34s ease-in-out -9s infinite alternate-reverse;
+}
+.aurora-3 {
+  width: 38rem; height: 38rem;
+  left: 20%; bottom: -20rem;
+  background: radial-gradient(circle, rgba(76, 29, 149, 0.55), transparent 68%);
+  animation: aurora-drift 40s ease-in-out -17s infinite alternate;
+}
+.aurora-4 {
+  width: 28rem; height: 28rem;
+  right: 10%; bottom: 8%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.18), transparent 70%);
+  animation: aurora-drift 32s ease-in-out -5s infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(4.5rem, 3.5rem, 0) scale(1.14); }
+  100% { transform: translate3d(-3rem, -2.5rem, 0) scale(0.94); }
+}
+
+/* ===================== STARS ===================== */
+.star {
+  position: absolute;
+  background: #e9d5ff;
+  border-radius: 9999px;
+  animation: star-twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 0.95; }
+}
+
+/* ===================== SHOOTING STAR ===================== */
+.shooting-star {
+  position: absolute;
+  width: 7rem; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233, 213, 255, 0.85), transparent);
+  transform: rotate(-35deg);
+  animation: shooting 11s linear infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+@keyframes shooting {
+  0%   { opacity: 0; transform: rotate(-35deg) translateX(0); }
+  4%   { opacity: 0.7; }
+  12%  { opacity: 0; transform: rotate(-35deg) translateX(26rem); }
+  100% { opacity: 0; transform: rotate(-35deg) translateX(26rem); }
+}
+
+/* ===================== PORTRAIT FLOAT ===================== */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+.animate-float { animation: float-y 7s ease-in-out infinite; }
+
+/* ===================== AQUABOT ===================== */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slower     { animation: spin-slow 16s linear infinite; }
+.animate-spin-slower-rev { animation: spin-slow 24s linear infinite reverse; }
+
+/* Y-axis rotation for the real 3-D robot image */
+@keyframes aquabot-rotate-y {
+  0%   { transform: perspective(900px) rotateY(-18deg) rotateX(4deg); }
+  50%  { transform: perspective(900px) rotateY(18deg)  rotateX(-2deg); }
+  100% { transform: perspective(900px) rotateY(-18deg) rotateX(4deg); }
+}
+.aquabot-rotate {
+  animation: aquabot-rotate-y 10s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Pulsing purple glow on the image itself */
+@keyframes aquabot-glow-pulse {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 18px rgba(147, 51, 234, 0.55))
+      drop-shadow(0 0 36px rgba(107, 33, 168, 0.35));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 32px rgba(192, 38, 211, 0.75))
+      drop-shadow(0 0 64px rgba(147, 51, 234, 0.5))
+      drop-shadow(0 0 8px  rgba(240, 171, 252, 0.4));
+  }
+}
+.aquabot-glow {
+  animation: aquabot-glow-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes bot-glow {
+  0%, 100% { filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.45)); }
+  50%       { filter: drop-shadow(0 0 42px rgba(217, 70, 239, 0.75)); }
+}
+.animate-bot-glow { animation: bot-glow 5s ease-in-out infinite; }
+
+@keyframes bot-bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+.animate-bot-bob { animation: bot-bob 5.5s ease-in-out infinite; }
+
+/* ===================== REVEAL ON SCROLL ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================== CONSTELLATION CARDS ===================== */
+.constellation-card {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease;
+  transform-origin: center;
+}
+.constellation-card:hover,
+.constellation-card:focus-visible,
+.constellation-card.is-open {
+  transform: scale(1.04) translateY(-5px);
+  border-color: rgba(216, 180, 254, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(216, 180, 254, 0.2),
+    0 20px 60px -14px rgba(124, 58, 237, 0.6),
+    0 0 36px -6px rgba(192, 132, 252, 0.45);
+  background: rgba(28, 16, 54, 0.88);
+}
+.constellation-card .card-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.05s;
+  opacity: 0;
+}
+.constellation-card:hover .card-detail,
+.constellation-card:focus-visible .card-detail,
+.constellation-card.is-open .card-detail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.card-detail > div { overflow: hidden; }
+
+/* ===================== REDUCED MOTION ===================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .aquabot-rotate { transform: perspective(900px) rotateY(0deg); animation: none; }
+}
