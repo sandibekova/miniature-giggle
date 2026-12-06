@@ -96,12 +96,12 @@ function ConstellationSVG() {
   );
 }
 
-function CardBadge({ image }: { image: string }) {
+function CardBadge({ image, alt }: { image: string; alt: string }) {
   return (
     <div className="mb-4 overflow-hidden rounded-xl border border-violet-400/20">
       <img
         src={image}
-        alt="Award badge"
+        alt={alt}
         className="h-24 w-full object-contain bg-[#0a0620] p-2"
       />
     </div>
@@ -158,7 +158,7 @@ function AchievCard({
 
       <div className="card-detail">
         <div>
-          {card.image && <CardBadge image={card.image} />}
+          {card.image && <CardBadge image={card.image} alt={card.title} />}
           <p className="pt-3 text-xs leading-relaxed text-violet-200/90 sm:text-sm">
             {card.detail}
           </p>
@@ -239,7 +239,7 @@ export default function Achievements() {
                     <div className="mb-3 mt-3 overflow-hidden rounded-xl border border-violet-400/20">
                       <img
                         src={card.image}
-                        alt="Award badge"
+                        alt={card.title}
                         className="h-24 w-full object-contain bg-[#0a0620] p-2"
                       />
                     </div>
