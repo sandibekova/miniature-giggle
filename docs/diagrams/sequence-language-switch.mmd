@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor U as Visitor
+  participant H as Header (switcher)
+  participant C as LanguageContext
+  participant S as localStorage
+  participant D as document (html/head)
+  participant P as Section components
+  U->>H: click "RU"
+  H->>C: setLang("ru")
+  C->>S: setItem("portfolio-lang","ru")
+  C->>D: html lang="ru", title, meta description
+  C-->>P: re-render with content["ru"]
+  H->>H: scroll back to active section
+  Note over U,P: On next visit readInitialLang() restores "ru" (default "kk")

@@ -1,0 +1,16 @@
+flowchart LR
+  V(("Visitor"))
+  R(("Recruiter / Teacher"))
+  subgraph Site["Personal website (static SPA)"]
+    UC1["UC-01 View introduction"]
+    UC2["UC-02 Switch language KK/RU/EN/TR"]
+    UC3["UC-03 Browse education & subjects"]
+    UC4["UC-04 Explore achievements constellation"]
+    UC5["UC-05 Open certificate PDF"]
+    UC6["UC-06 Read Noilence project"]
+    UC7["UC-07 Read plans & hobbies"]
+    UC8["UC-08 Contact via Telegram / e-mail"]
+  end
+  V --> UC1 & UC2 & UC3 & UC4 & UC6 & UC7 & UC8
+  R --> UC3 & UC4 & UC5 & UC8
+  UC4 -. "extends" .-> UC5

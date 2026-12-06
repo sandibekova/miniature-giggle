@@ -1,0 +1,34 @@
+classDiagram
+  class App { +LanguageProvider +Page() }
+  class LanguageContext { lang: Lang; setLang(l); t: Content }
+  class content_ts { content: Record~Lang, Content~; LANGS }
+  class Header { SECTIONS; active; open; handleLang() }
+  class Hero
+  class Education
+  class Journey
+  class Achievements { AchievCard; constellation SVG }
+  class Noilence { Step; AquaBot visual }
+  class Skills
+  class Contact
+  class CosmicBackground
+  class useRevealOnScroll { IntersectionObserver }
+  App --> LanguageContext
+  App --> CosmicBackground
+  App --> Header
+  App --> Hero
+  App --> Education
+  App --> Journey
+  App --> Achievements
+  App --> Noilence
+  App --> Skills
+  App --> Contact
+  App ..> useRevealOnScroll
+  LanguageContext --> content_ts
+  Header ..> LanguageContext
+  Hero ..> LanguageContext
+  Education ..> LanguageContext
+  Journey ..> LanguageContext
+  Achievements ..> LanguageContext
+  Noilence ..> LanguageContext
+  Skills ..> LanguageContext
+  Contact ..> LanguageContext
