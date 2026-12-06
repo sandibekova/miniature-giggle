@@ -27,6 +27,19 @@ export default function Journey() {
               </li>
             ))}
           </ul>
+          <h4 className="mb-3 mt-7 text-xs font-bold uppercase tracking-[0.16em] text-fuchsia-300/90">
+            {j.currentTitle}
+          </h4>
+          <ul className="flex flex-wrap gap-2.5">
+            {j.current.map((c) => (
+              <li
+                key={c}
+                className="rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-3.5 py-1.5 text-xs font-semibold text-fuchsia-100"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="grid gap-7 lg:grid-cols-2">
